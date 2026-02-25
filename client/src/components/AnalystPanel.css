@@ -1,0 +1,249 @@
+.analyst-panel {
+  background: #1f2937;
+  border-radius: 8px;
+  padding: 16px;
+  color: #e5e7eb;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.analyst-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #374151;
+}
+
+.analyst-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.update-time {
+  font-size: 12px;
+  color: #9ca3af;
+}
+
+.analyst-content {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.no-data {
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 20px;
+  font-size: 14px;
+}
+
+/* 分析部分 */
+.analyst-section {
+  background: #111827;
+  border-radius: 6px;
+  padding: 12px;
+}
+
+.section-title {
+  font-size: 13px;
+  font-weight: 600;
+  color: #9ca3af;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* 市场阶段 */
+.market-phase {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  border-radius: 6px;
+  border: 2px solid;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.phase-indicator {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.5;
+  }
+}
+
+.phase-text {
+  color: #f3f4f6;
+}
+
+/* 风险指标 */
+.risk-metrics {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.risk-item {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.risk-label {
+  font-size: 13px;
+  color: #9ca3af;
+  font-weight: 500;
+}
+
+.risk-bar-container {
+  height: 8px;
+  background: #374151;
+  border-radius: 4px;
+  overflow: hidden;
+  position: relative;
+}
+
+.risk-bar {
+  height: 100%;
+  border-radius: 4px;
+  transition: width 0.5s ease, background-color 0.3s ease;
+}
+
+.risk-value {
+  font-size: 14px;
+  font-weight: 600;
+  color: #f3f4f6;
+  text-align: right;
+}
+
+.risk-summary {
+  margin-top: 8px;
+  padding-top: 12px;
+  border-top: 1px solid #374151;
+  font-size: 14px;
+  color: #9ca3af;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.risk-level {
+  font-weight: 700;
+  font-size: 16px;
+}
+
+/* 行业轮动 */
+.sector-rotation {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.sector-item {
+  display: grid;
+  grid-template-columns: 100px 1fr 50px;
+  gap: 12px;
+  align-items: center;
+}
+
+.sector-name {
+  font-size: 13px;
+  color: #e5e7eb;
+  font-weight: 500;
+}
+
+.sector-bar-container {
+  height: 6px;
+  background: #374151;
+  border-radius: 3px;
+  overflow: hidden;
+}
+
+.sector-bar {
+  height: 100%;
+  border-radius: 3px;
+  transition: width 0.5s ease, background-color 0.3s ease;
+}
+
+.sector-weight {
+  font-size: 12px;
+  font-weight: 600;
+  color: #9ca3af;
+  text-align: right;
+}
+
+/* 分析理由 */
+.analyst-reasoning {
+  font-size: 13px;
+  line-height: 1.6;
+  color: #d1d5db;
+  padding: 12px;
+  background: #1f2937;
+  border-radius: 4px;
+  border-left: 3px solid #3b82f6;
+}
+
+/* 历史报告 */
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 12px;
+  background: #1f2937;
+  border-radius: 4px;
+  font-size: 12px;
+}
+
+.history-time {
+  color: #6b7280;
+  min-width: 80px;
+}
+
+.history-phase {
+  font-weight: 600;
+  min-width: 60px;
+  text-align: center;
+}
+
+.history-risk {
+  color: #9ca3af;
+  text-align: right;
+}
+
+/* 滚动条样式 */
+.analyst-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.analyst-panel::-webkit-scrollbar-track {
+  background: #111827;
+  border-radius: 3px;
+}
+
+.analyst-panel::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+.analyst-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}

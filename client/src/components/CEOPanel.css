@@ -1,0 +1,190 @@
+.ceo-panel {
+  background: #1f2937;
+  border-radius: 8px;
+  padding: 16px;
+  color: #e5e7eb;
+  height: 100%;
+  overflow-y: auto;
+}
+
+.ceo-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid #374151;
+}
+
+.ceo-header h3 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 600;
+  color: #f3f4f6;
+}
+
+.decision-count {
+  font-size: 12px;
+  color: #9ca3af;
+  background: #374151;
+  padding: 4px 8px;
+  border-radius: 4px;
+}
+
+.ceo-content {
+  display: flex;
+  flex-direction: column;
+}
+
+.no-data {
+  text-align: center;
+  color: #6b7280;
+  padding: 40px 20px;
+  font-size: 14px;
+}
+
+/* 决策列表 */
+.decision-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.decision-item {
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+  background: #111827;
+  border-radius: 6px;
+  border-left: 3px solid #374151;
+  transition: all 0.2s ease;
+}
+
+.decision-item:hover {
+  background: #1f2937;
+  border-left-color: #3b82f6;
+}
+
+/* 决策图标 */
+.decision-icon {
+  font-size: 24px;
+  display: flex;
+  align-items: flex-start;
+  padding-top: 4px;
+}
+
+/* 决策信息 */
+.decision-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  min-width: 0;
+}
+
+.decision-company {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.company-symbol {
+  font-size: 14px;
+  font-weight: 700;
+  color: #3b82f6;
+}
+
+.company-name {
+  font-size: 13px;
+  color: #9ca3af;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.decision-action {
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 1.4;
+}
+
+.decision-reasoning {
+  font-size: 12px;
+  color: #d1d5db;
+  line-height: 1.5;
+  padding: 8px;
+  background: #1f2937;
+  border-radius: 4px;
+  border-left: 2px solid #3b82f6;
+}
+
+.decision-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  font-size: 11px;
+  color: #6b7280;
+  margin-top: 4px;
+}
+
+.meta-item {
+  display: flex;
+  align-items: center;
+}
+
+.meta-time {
+  margin-left: auto;
+  color: #9ca3af;
+}
+
+/* 滚动条样式 */
+.ceo-panel::-webkit-scrollbar {
+  width: 6px;
+}
+
+.ceo-panel::-webkit-scrollbar-track {
+  background: #111827;
+  border-radius: 3px;
+}
+
+.ceo-panel::-webkit-scrollbar-thumb {
+  background: #374151;
+  border-radius: 3px;
+}
+
+.ceo-panel::-webkit-scrollbar-thumb:hover {
+  background: #4b5563;
+}
+
+/* 响应式 */
+@media (max-width: 768px) {
+  .decision-item {
+    gap: 8px;
+    padding: 10px;
+  }
+  
+  .decision-icon {
+    font-size: 20px;
+  }
+  
+  .company-symbol {
+    font-size: 13px;
+  }
+  
+  .company-name {
+    font-size: 12px;
+  }
+  
+  .decision-action {
+    font-size: 13px;
+  }
+  
+  .decision-meta {
+    flex-direction: column;
+    gap: 4px;
+  }
+  
+  .meta-time {
+    margin-left: 0;
+  }
+}

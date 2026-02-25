@@ -1,0 +1,140 @@
+.monitoring-dashboard {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.metrics-section {
+  background: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1);
+}
+
+.metrics-section h2 {
+  margin: 0 0 1.5rem 0;
+  font-size: 1.25rem;
+  color: #1f2937;
+}
+
+.metrics-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.metric-card {
+  padding: 1rem;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.metric-label {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.metric-value {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #1f2937;
+  margin-bottom: 0.5rem;
+}
+
+.metric-bar {
+  height: 8px;
+  background: #e5e7eb;
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.metric-bar-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.metric-bar-fill.cpu {
+  background: linear-gradient(90deg, #10b981, #f59e0b, #ef4444);
+}
+
+.metric-bar-fill.memory {
+  background: linear-gradient(90deg, #3b82f6, #8b5cf6);
+}
+
+.metric-bar-fill.cache {
+  background: #10b981;
+}
+
+.metric-status {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  margin-top: 0.5rem;
+}
+
+.metric-status.good {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.metric-status.warning {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.metric-status.error {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.service-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.service-item {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.75rem 1rem;
+  background: #f9fafb;
+  border-radius: 6px;
+  border: 1px solid #e5e7eb;
+}
+
+.service-icon {
+  font-size: 1.25rem;
+}
+
+.service-name {
+  flex: 1;
+  font-weight: 500;
+  color: #1f2937;
+}
+
+.service-status {
+  font-size: 0.75rem;
+  font-weight: 600;
+  padding: 0.25rem 0.75rem;
+  border-radius: 12px;
+}
+
+.service-item.status-healthy .service-status {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.service-item.status-warning .service-status {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.service-item.status-error .service-status {
+  background: #fee2e2;
+  color: #991b1b;
+}

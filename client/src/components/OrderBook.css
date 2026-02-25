@@ -1,0 +1,129 @@
+.order-book {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.order-book h4 {
+  margin: 0 0 0.75rem 0;
+  font-size: 1rem;
+  color: #374151;
+  font-weight: 600;
+}
+
+.order-book-header {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 0.5rem;
+  background: #f9fafb;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  margin-bottom: 0.5rem;
+}
+
+.col-price {
+  text-align: left;
+}
+
+.col-quantity {
+  text-align: center;
+}
+
+.col-total {
+  text-align: right;
+}
+
+.asks,
+.bids {
+  display: flex;
+  flex-direction: column;
+}
+
+.order-level {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  padding: 0.25rem 0.5rem;
+  font-size: 0.875rem;
+  font-family: 'Courier New', monospace;
+}
+
+.order-level .volume-bar {
+  position: absolute;
+  top: 0;
+  right: 0;
+  height: 100%;
+  opacity: 0.1;
+  z-index: 0;
+}
+
+.order-level.ask .volume-bar {
+  background: #ef4444;
+}
+
+.order-level.bid .volume-bar {
+  background: #10b981;
+}
+
+.order-level span {
+  position: relative;
+  z-index: 1;
+}
+
+.order-level .price {
+  text-align: left;
+  font-weight: 600;
+}
+
+.order-level.ask .price {
+  color: #ef4444;
+}
+
+.order-level.bid .price {
+  color: #10b981;
+}
+
+.order-level .quantity {
+  text-align: center;
+  color: #374151;
+}
+
+.order-level .total {
+  text-align: right;
+  color: #6b7280;
+}
+
+.spread {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem;
+  margin: 0.5rem 0;
+  background: #f3f4f6;
+  border-radius: 4px;
+  font-size: 0.875rem;
+}
+
+.spread-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.spread-value {
+  color: #1f2937;
+  font-weight: 700;
+}
+
+.empty-state {
+  padding: 2rem;
+  text-align: center;
+  color: #9ca3af;
+  font-size: 0.875rem;
+}
+
+.empty-state p {
+  margin: 0;
+}

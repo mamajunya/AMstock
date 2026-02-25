@@ -1,0 +1,31 @@
+[package]
+name = "exchange-engine"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+tokio = { workspace = true }
+redis = { workspace = true }
+clickhouse = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+uuid = { workspace = true }
+chrono = { workspace = true }
+anyhow = { workspace = true }
+thiserror = { workspace = true }
+tracing = { workspace = true }
+tracing-subscriber = { workspace = true }
+tonic = { workspace = true }
+prost = { workspace = true }
+
+[dev-dependencies]
+proptest = { workspace = true }
+tokio-test = "0.4"
+rand = "0.8"
+
+# Note: gRPC support requires protoc compiler
+# Install protoc first, then uncomment build-dependencies
+# See SETUP.md for installation instructions
+
+# [build-dependencies]
+# tonic-build = { workspace = true }

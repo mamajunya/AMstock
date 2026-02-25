@@ -1,0 +1,60 @@
+# ===== Rust =====
+/target/
+**/*.rs.bk
+Cargo.lock
+
+# ===== Go =====
+go-services/bin/
+go-services/vendor/
+
+# ===== Python =====
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.eggs/
+*.whl
+.venv/
+venv/
+env/
+python-services/.venv/
+
+# ===== Node / TypeScript =====
+node_modules/
+client/dist/
+client/dist-electron/
+*.tsbuildinfo
+
+# ===== Environment =====
+.env
+client/.env
+
+# ===== IDE =====
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Docker =====
+docker-compose.override.yml
+
+# ===== Data (runtime) =====
+data/
+
+# ===== Logs =====
+*.log
+logs/
+
+# ===== Misc =====
+*.bak
+*.tmp

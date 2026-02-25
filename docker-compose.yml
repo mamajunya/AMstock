@@ -1,0 +1,212 @@
+version: '3.8'
+
+services:
+  # Redis - High-frequency data cache
+  redis:
+    image: redis:7-alpine
+    container_name: amstock-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis-data:/data
+    command: redis-server --appendonly yes
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # ClickHouse - Historical data storage
+  clickhouse:
+    image: clickhouse/clickhouse-server:latest
+    container_name: amstock-clickhouse
+    ports:
+      - "8123:8123"
+    volumes:
+      - clickhouse-data:/var/lib/clickhouse
+    environment:
+      CLICKHOUSE_DB: amstock
+      CLICKHOUSE_USER: amstock
+      CLICKHOUSE_PASSWORD: amstock123
+    healthcheck:
+      test: ["CMD", "clickhouse-client", "--query", "SELECT 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Qdrant - Vector database for AI memory
+  qdrant:
+    image: qdrant/qdrant:latest
+    container_name: amstock-qdrant
+    ports:
+      - "6333:6333"
+      - "6334:6334"
+    volumes:
+      - qdrant-data:/qdrant/storage
+    healthcheck:
+      test: ["CMD-SHELL", "timeout 1 bash -c '</dev/tcp/localhost/6333' || exit 1"]
+      interval: 10s
+      timeout: 3s
+      retries: 3
+
+  # Exchange Engine (Rust)
+  exchange-engine:
+    build:
+      context: .
+      dockerfile: exchange-engine/Dockerfile
+    container_name: amstock-exchange
+    ports:
+      - "50051:50051"
+    environment:
+      REDIS_URL: redis://redis:6379
+      RUST_LOG: info
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Clearing Engine (Rust)
+  clearing-engine:
+    build:
+      context: .
+      dockerfile: clearing-engine/Dockerfile
+    container_name: amstock-clearing
+    ports:
+      - "50052:50052"
+    environment:
+      REDIS_URL: redis://redis:6379
+      RUST_LOG: info
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Event Sequencer (Rust)
+  event-sequencer:
+    build:
+      context: .
+      dockerfile: event-sequencer/Dockerfile
+    container_name: amstock-sequencer
+    ports:
+      - "50053:50053"
+    environment:
+      REDIS_URL: redis://redis:6379
+      RUST_LOG: info
+    depends_on:
+      redis:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Gateway Server (Go)
+  gateway:
+    build:
+      context: ./go-services
+      dockerfile: Dockerfile.gateway
+    container_name: amstock-gateway
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./data:/app/data
+    environment:
+      REDIS_URL: redis:6379
+      EXCHANGE_GRPC_URL: exchange-engine:50051
+      ROOM_SERVER_URL: room-server:8081
+      AI_SERVICE_URL: http://ai-service:8000
+      SMTP_HOST: ${SMTP_HOST}
+      SMTP_PORT: ${SMTP_PORT}
+      SMTP_USER: ${SMTP_USER}
+      SMTP_PASSWORD: ${SMTP_PASSWORD}
+      SMTP_FROM: ${SMTP_FROM}
+      GAME_TIME_SCALE: ${GAME_TIME_SCALE:-360}
+      INITIAL_CASH: ${INITIAL_CASH:-100000}
+      MARKET_MICRO_TICK_MS: ${MARKET_MICRO_TICK_MS:-500}
+      MARKET_TRADE_TICK_MS: ${MARKET_TRADE_TICK_MS:-2000}
+      MARKET_MACRO_TICK_MS: ${MARKET_MACRO_TICK_MS:-10000}
+      MARKET_DAY_TICK_MS: ${MARKET_DAY_TICK_MS:-240000}
+      MARKET_BASE_VOLATILITY: ${MARKET_BASE_VOLATILITY:-0.02}
+      MARKET_PRICE_CHANGE_LIMIT: ${MARKET_PRICE_CHANGE_LIMIT:-0.03}
+      MARKET_SENTIMENT_STRENGTH: ${MARKET_SENTIMENT_STRENGTH:-0.001}
+    depends_on:
+      - redis
+      - exchange-engine
+      - ai-service
+    restart: unless-stopped
+
+  # Room Server (Go)
+  room-server:
+    build:
+      context: ./go-services
+      dockerfile: Dockerfile.room
+    container_name: amstock-room
+    ports:
+      - "8081:8081"
+    environment:
+      REDIS_URL: redis:6379
+      EXCHANGE_GRPC_URL: exchange-engine:50051
+      CLEARING_GRPC_URL: clearing-engine:50052
+      SEQUENCER_GRPC_URL: event-sequencer:50053
+      AI_SERVICE_URL: http://ai-service:8000
+      CLICKHOUSE_URL: http://clickhouse:8123
+    depends_on:
+      - redis
+      - clickhouse
+      - exchange-engine
+      - clearing-engine
+      - event-sequencer
+    restart: unless-stopped
+
+  # AI Service (Python)
+  ai-service:
+    build:
+      context: ./python-services
+      dockerfile: Dockerfile
+    container_name: amstock-ai
+    ports:
+      - "8000:8000"
+    environment:
+      REDIS_URL: redis://redis:6379
+      CLICKHOUSE_URL: http://clickhouse:8123
+      QDRANT_URL: http://qdrant:6333
+      OPENAI_API_KEY: ${OPENAI_API_KEY}
+      OPENAI_API_BASE: ${OPENAI_API_BASE:-https://api.openai.com/v1}
+      OPENAI_MODEL: ${OPENAI_MODEL:-gpt-3.5-turbo}
+      MAX_AI_CALLS_PER_MINUTE: ${MAX_AI_CALLS_PER_MINUTE:-60}
+      OPENAI_SKIP_SSL_VERIFY: ${OPENAI_SKIP_SSL_VERIFY:-false}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY}
+      TRANSLATION_API_KEY: ${TRANSLATION_API_KEY}
+      TRANSLATION_API_BASE: ${TRANSLATION_API_BASE}
+      TRANSLATION_MODEL: ${TRANSLATION_MODEL}
+      TRANSLATION_MAX_CALLS_PER_MINUTE: ${TRANSLATION_MAX_CALLS_PER_MINUTE:-60}
+      TRANSLATION_SKIP_SSL_VERIFY: ${TRANSLATION_SKIP_SSL_VERIFY:-false}
+    depends_on:
+      redis:
+        condition: service_healthy
+      clickhouse:
+        condition: service_healthy
+      qdrant:
+        condition: service_healthy
+    restart: unless-stopped
+
+  # Client (React)
+  client:
+    build:
+      context: ./client
+      dockerfile: Dockerfile
+    container_name: amstock-client
+    ports:
+      - "3000:80"
+    environment:
+      VITE_WS_URL: ws://localhost:8080/ws
+      VITE_API_URL: http://localhost:8080/api
+    depends_on:
+      - gateway
+    restart: unless-stopped
+
+volumes:
+  redis-data:
+  clickhouse-data:
+  qdrant-data:
+
+networks:
+  default:
+    name: amstock-network
