@@ -6,7 +6,7 @@ AMstock 是一个多人在线股票交易模拟游戏，通过 AI 驱动的市�
 
 ### 前置要求
 - Docker 20.10+ & Docker Compose 2.0+
-- AI API Key（火山引擎 / OpenAI 兼容接口）
+- AI API Key(OpenAI 兼容接口)
 
 ### 部署
 
@@ -125,12 +125,6 @@ TRANSLATION_API_KEY=你的翻译API密钥
 TRANSLATION_API_BASE=https://api.siliconflow.cn/v1
 TRANSLATION_MODEL=Qwen/Qwen2.5-7B-Instruct
 
-# SMTP 邮箱（验证码登录）
-SMTP_HOST=smtp.exmail.qq.com
-SMTP_PORT=465
-SMTP_USER=your@email.com
-SMTP_PASSWORD=your_password
-
 # 游戏时间倍率（1.0 = 实时，360 = 10秒=1小时）
 GAME_TIME_SCALE=1.0
 
@@ -155,6 +149,28 @@ INITIAL_CASH=100000
 | 标准 | 500ms | 2000ms | 10000ms | 240000ms | 2% | 常规 |
 | 动态 | 500ms | 3000ms | 10000ms | 120000ms | 3% | 推荐 |
 | 快速 | 100ms | 500ms | 5000ms | 120000ms | 3% | 高频 |
+
+## SMTP 邮箱配置（验证码登录）
+
+系统使用邮箱验证码进行玩家登录认证。配置链路：`.env` → `docker-compose.yml` (gateway 环境变量) → `go-services/internal/auth/auth.go`
+
+```env
+# SMTP 服务器
+SMTP_HOST=smtp.exmail.qq.com
+SMTP_PORT=465
+SMTP_USER=your@email.com
+SMTP_PASSWORD=your_smtp_password
+SMTP_FROM=your@email.com
+```
+
+常见邮箱 SMTP 配置：
+
+| 邮箱 | SMTP 地址 | 端口 | 备注 |
+|------|-----------|------|------|
+| QQ 企业邮箱 | smtp.exmail.qq.com | 465 | 使用邮箱密码 |
+| QQ 邮箱 | smtp.qq.com | 465 | 需开启 SMTP 并使用授权码 |
+| 163 邮箱 | smtp.163.com | 465 | 需开启 SMTP 并使用授权码 |
+| Gmail | smtp.gmail.com | 587 | 需使用应用专用密码 |
 
 ## 远程访问
 
@@ -197,6 +213,4 @@ docker-compose down -v                   # 停止并删除数据
 - ClickHouse 端口 9000 可能与 Windows Hyper-V 冲突，docker-compose.yml 中已移除该端口映射
 - 中国网络环境下 Go 服务已配置 `GOPROXY=https://goproxy.cn,direct`
 
-## 许可证
-
-MIT
+## 问题反馈:
